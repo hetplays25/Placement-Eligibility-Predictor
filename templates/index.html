@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Eligibility Predictor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="hero">
+
+            <h1>Placement Eligibility Predictor</h1>
+
+            <p class="subtitle">
+                Predict placement readiness using machine learning, academic performance,
+                aptitude scores, work experience, and career profile indicators.
+            </p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>88.37%</h3>
+                    <p>Model Accuracy</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>215</h3>
+                    <p>Training Records</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>Random Forest</h3>
+                    <p>ML Model</p>
+                </div>
+            </div>
+
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>SSC Percentage</label>
+                    <input type="number" step="0.01" name="ssc_p" required>
+                </div>
+
+                <div class="field">
+                    <label>SSC Board</label>
+                    <select name="ssc_b" required>
+                        <option value="Central">Central</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>HSC Percentage</label>
+                    <input type="number" step="0.01" name="hsc_p" required>
+                </div>
+
+                <div class="field">
+                    <label>HSC Board</label>
+                    <select name="hsc_b" required>
+                        <option value="Central">Central</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>HSC Stream</label>
+                    <select name="hsc_s" required>
+                        <option value="Science">Science</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Arts">Arts</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Degree Percentage</label>
+                    <input type="number" step="0.01" name="degree_p" required>
+                </div>
+
+                <div class="field">
+                    <label>Degree Type</label>
+                    <select name="degree_t" required>
+                        <option value="Sci&Tech">Science & Technology</option>
+                        <option value="Comm&Mgmt">Commerce & Management</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Work Experience</label>
+                    <select name="workex" required>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Aptitude Score</label>
+                    <input type="number" step="0.01" name="etest_p" required>
+                </div>
+
+                <div class="field">
+                    <label>Career Track</label>
+                    <select name="specialisation" required>
+                        <option value="Mkt&Fin">Software Engineering</option>
+                        <option value="Mkt&Fin">Artificial Intelligence & Machine Learning</option>
+                        <option value="Mkt&Fin">Data Science</option>
+                        <option value="Mkt&Fin">Cloud Computing</option>
+                        <option value="Mkt&Fin">Cyber Security</option>
+                        <option value="Mkt&HR">Product Management</option>
+                        <option value="Mkt&HR">Business Analytics</option>
+                        <option value="Mkt&HR">Human Resources</option>
+                        <option value="Mkt&HR">Marketing</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>MBA Percentage</label>
+                    <input type="number" step="0.01" name="mba_p" required>
+                </div>
+
+                <!-- UI ONLY FIELDS -->
+
+                <div class="field">
+                    <label>CGPA</label>
+                    <input type="number" step="0.01" min="0" max="10" placeholder="8.5">
+                </div>
+
+                <div class="field">
+                    <label>Projects Completed</label>
+                    <input type="number" min="0" placeholder="5">
+                </div>
+
+                <div class="field">
+                    <label>Internships Completed</label>
+                    <input type="number" min="0" placeholder="2">
+                </div>
+
+                <div class="field">
+                    <label>Coding Skill Rating (1-10)</label>
+                    <input type="number" min="1" max="10" placeholder="8">
+                </div>
+
+                <div class="field">
+                    <label>Communication Skill Rating (1-10)</label>
+                    <input type="number" min="1" max="10" placeholder="7">
+                </div>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Predict Placement Readiness
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result-card">
+
+            {% if prediction == "Placement Likely" %}
+
+                <div class="success">
+                    <h2>🎉 Placement Likely</h2>
+                    <h3>{{ readiness_score }}% Placement Readiness</h3>
+                    <p>
+                        Based on the provided academic and professional indicators,
+                        the candidate appears placement-ready.
+                    </p>
+                </div>
+
+            {% else %}
+
+                <div class="warning">
+                    <h2>⚠️ Placement Unlikely</h2>
+                    <h3>{{ readiness_score }}% Placement Readiness</h3>
+                    <p>
+                        The candidate may require additional preparation,
+                        skill development, or experience before placement.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
