@@ -248,4 +248,10 @@ This project is developed for educational and academic purposes.
 
 ---
 
+## Live Demo
+
+https://placement-eligibility-predictor.onrender.com
+
+---
+
 ## ⭐ If you found this project useful, consider giving it a star.
